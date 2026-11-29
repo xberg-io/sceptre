@@ -38,10 +38,10 @@ env:
   # The image the backend matrix and the parity lanes OCR, fetched from the test_documents
   # submodule. ~keep
   SAMPLE_IMAGE: test_documents/images/english.png
-  # ONNX Runtime GPU/CUDA build, proven working in xberg's ci-gpu.yaml (ADR 0035, open
-  # question #2: this pin should be revisited once RuntimeInfo.ort.version confirms what
+  # ONNX Runtime GPU/CUDA 12 build, one of the versions setup-onnx-runtime-gpu pins (ADR 0035,
+  # open question #2: this pin should be revisited once RuntimeInfo.ort.version confirms what
   # actually loaded on the CUDA leg). ~keep
-  ORT_VERSION: "1.24.2"
+  ORT_VERSION: "1.24.4"
 
 jobs:
   # Guards the published benchmark numbers (ADR 0030): the README and docs tables must still
