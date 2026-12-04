@@ -350,6 +350,22 @@ make_npx() {
 	xberg_assert_output_contains "falling through"
 }
 
+@test "mcp-launch should_fail_closed_on_intel_macos_before_trying_npx_or_a_download" {
+	xberg_stub uname \
+		'case "$1" in' \
+		'  -m) printf "x86_64\n" ;;' \
+		'  *) printf "Darwin\n" ;;' \
+		'esac'
+	xberg_stub_trace node
+	xberg_stub_trace npx
+	xberg_stub_trace curl
+	launch
+
+	xberg_assert_status 1
+	xberg_assert_output_contains "Intel macOS (x86_64) is not supported; xberg-io ships Apple Silicon (arm64) builds only"
+	xberg_assert_trace_empty
+}
+
 @test "mcp-launch should_fall_through_when_no_downloader_is_available" {
 	LAUNCH_MODE="download"
 	# curl and wget are both missing from the mirrored system path, which is the state this

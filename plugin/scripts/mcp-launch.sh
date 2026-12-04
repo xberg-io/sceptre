@@ -64,6 +64,12 @@ if have "$BINARY_NAME"; then
 	fi
 fi
 
+# No release archive or npm platform package exists for Intel macOS, so the npx and download tiers would
+# only fail later with a less specific message. A cached or PATH binary above still runs. ~keep
+if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "x86_64" ]; then
+	die "Intel macOS (x86_64) is not supported; xberg-io ships Apple Silicon (arm64) builds only"
+fi
+
 # The npm package carries the native binary in a per-platform optional dependency, so this tier
 # works wherever an npm registry (or mirror) is reachable and needs no curl or wget.
 # npm writes install progress to stderr only; the update notifier, fund and audit notices are off
