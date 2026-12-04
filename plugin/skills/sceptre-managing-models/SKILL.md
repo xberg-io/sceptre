@@ -6,7 +6,7 @@ name: sceptre-managing-models
 <!--
 AI-RULEZ :: GENERATED FILE — DO NOT EDIT
 Content-Hash: blake3:e9904a95a0c02e2df027f29da22800e7b25cd70ed0f529936f9cea53e34509fb
-Source-Hash: blake3:06111b17832d7862cc727f7b55cbffe6136a1f2bfd8a47ed8637fc012eda5e52
+Source-Hash: blake3:aadc4455948b1d2e6a520b4d7e34033084aba362ccba70ac52c3395ac95b05b8
 Schema-Version: v1
 -->
 

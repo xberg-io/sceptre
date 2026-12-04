@@ -30,9 +30,9 @@ path = "src/main.rs"
 # library themselves. ~keep
 default = ["ort-bundled", "download"]
 # ONNX Runtime linked from a prebuilt binary fetched at build time (zero-config).
-# ort ships prebuilts for a fixed target list. Targets without one — x86_64-apple-darwin,
-# any *-unknown-linux-musl, armv7-unknown-linux-gnueabihf, riscv64gc-*, *-unknown-freebsd,
-# i686-*, s390x, powerpc64le — fail at build time with ort-sys's own
+# ort ships prebuilts for a fixed target list. Targets without one — any *-unknown-linux-musl,
+# armv7-unknown-linux-gnueabihf, riscv64gc-*, *-unknown-freebsd, i686-*, s390x, powerpc64le —
+# fail at build time with ort-sys's own
 # "no prebuilt binaries available for target ..." error. The remedies are
 # `--features ort-dynamic` (bring your own libonnxruntime) or
 # `--no-default-features --features tract,download` (pure Rust). ~keep

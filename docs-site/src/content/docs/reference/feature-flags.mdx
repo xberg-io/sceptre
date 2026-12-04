@@ -80,7 +80,6 @@ path returns `true` without loading it.
 build fails with ort-sys's own `no prebuilt binaries available for target ...` — at **build** time,
 so `cargo install sceptre-cli --locked` never produces a binary at all:
 
-- `x86_64-apple-darwin` (Intel macOS)
 - every `*-unknown-linux-musl` target (Alpine)
 - `armv7-unknown-linux-gnueabihf`
 - `riscv64gc-*`
@@ -89,4 +88,4 @@ so `cargo install sceptre-cli --locked` never produces a binary at all:
 
 On those targets pick `ort-dynamic` and supply a `libonnxruntime`, or drop `ort` entirely with
 `--no-default-features --features tract,download` and run with `--backend tract`. See
-[Installation](/start/installation/).
+[Installation](/start/installation/). Intel macOS (`x86_64-apple-darwin`) is not supported.

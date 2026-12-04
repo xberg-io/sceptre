@@ -19,7 +19,7 @@ x86_64-unknown-linux-gnu | aarch64-unknown-linux-gnu)
 	SYSTEM="linux"
 	BINEXT=""
 	;;
-aarch64-apple-darwin | x86_64-apple-darwin)
+aarch64-apple-darwin)
 	SYSTEM="macos"
 	BINEXT=""
 	;;

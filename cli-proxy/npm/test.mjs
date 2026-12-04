@@ -15,6 +15,7 @@ import {
   releaseTag,
   resolveBundledBinary,
   selectArchiveName,
+  targetTriple,
   verifyChecksum,
 } from "./install.js";
 
@@ -205,3 +206,18 @@ test(
     }
   },
 );
+
+test("targetTriple rejects Intel macOS with the unsupported message", () => {
+  const type = os.type;
+  const arch = os.arch;
+  os.type = () => "Darwin";
+  os.arch = () => "x64";
+  try {
+    assert.throws(() => targetTriple(), /Intel macOS \(x86_64\) is not supported/);
+    os.arch = () => "arm64";
+    assert.equal(targetTriple(), "aarch64-apple-darwin");
+  } finally {
+    os.type = type;
+    os.arch = arch;
+  }
+});
