@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Intel macOS (`x86_64-apple-darwin`) is no longer supported: Apple Silicon (`aarch64-apple-darwin`) is the only macOS target, and `scripts/package-release.sh` rejects the Intel triple.
+
 ## [0.10.5] - 2026-11-27
 
 ### Changed

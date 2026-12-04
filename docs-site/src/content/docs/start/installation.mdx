@@ -34,12 +34,13 @@ for the backend and dependency-resolution details.
     cargo install sceptre-cli --locked --features mcp
     ```
 
+    **Intel macOS (`x86_64-apple-darwin`) is not supported;** sceptre ships Apple Silicon builds only.
+
     **Targets with no prebuilt ONNX Runtime.**
     `ort` publishes prebuilt runtimes for a fixed target list. These have none, and the default
     install fails **at build time** with ort-sys's own
     `no prebuilt binaries available for target ...`:
 
-    - `x86_64-apple-darwin` (Intel macOS)
     - every `*-unknown-linux-musl` target (Alpine)
     - `armv7-unknown-linux-gnueabihf`
     - `riscv64gc-*`

@@ -86,10 +86,12 @@ model download (`download`), so the binary needs no `ORT_DYLIB_PATH` and no sepa
 The models — CRAFT plus the gen2 recognizers — are fetched from Hugging Face on first use, cached under the standard HF
 cache, and sha256-verified as they download. Every run after that reads the cached models with no network.
 
+> **Intel macOS (`x86_64-apple-darwin`) is not supported;** sceptre ships Apple Silicon (arm64) builds only.
+>
 > **Targets with no prebuilt ONNX Runtime.** `ort` publishes prebuilts for a fixed target list.
-> `x86_64-apple-darwin` (Intel macOS), every `*-unknown-linux-musl` (Alpine),
-> `armv7-unknown-linux-gnueabihf`, `riscv64gc-*`, `*-unknown-freebsd`, `i686-*`, `s390x`, and
-> `powerpc64le` have none, so the default install fails **at build time** with ort-sys's own
+> Every `*-unknown-linux-musl` (Alpine), `armv7-unknown-linux-gnueabihf`, `riscv64gc-*`,
+> `*-unknown-freebsd`, `i686-*`, `s390x`, and `powerpc64le` have none, so the default install
+> fails **at build time** with ort-sys's own
 > `no prebuilt binaries available for target ...`. Two remedies:
 >
 > ```sh
