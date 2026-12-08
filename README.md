@@ -347,6 +347,15 @@ reference is on [docs.rs](https://docs.rs/sceptre).
 
 Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and guidelines.
 
+## Sponsors
+
+sceptre is MIT licensed and maintained in the open. Sponsorship funds its maintenance, benchmarks and releases.
+
+- **sceptre sponsor** ($50/month): your logo and link here and on the [sceptre docs](https://docs.sceptre.xberg.io).
+- **Org sponsor** ($500/month): your logo and link in every xberg-io library and docs site, plus a release-notes mention.
+
+[Become a sponsor](https://github.com/sponsors/xberg-io).
+
 ## License
 
 [MIT License](LICENSE). Model weights are distributed under their own licenses — the gen2 EasyOCR
