@@ -1,6 +1,6 @@
 [plugin]
 name = "sceptre"
-version = "0.10.5"
+version = "0.11.0"
 opencode_dependency_enabled = false
 runtimes = [
   "claude",

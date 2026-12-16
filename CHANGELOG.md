@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-16
+
+### Removed
+
+- Intel macOS (`x86_64-apple-darwin`) is no longer supported: the last x86_64 macOS ONNX Runtime is 1.23.2 and
+  Sceptre moves to ONNX Runtime 1.24 or newer. The CLI proxy and the plugin launcher refuse to start on Intel macOS
+  instead of fetching a missing archive. macOS releases target Apple Silicon only.
+
+### Security
+
+- Update `serde_json` to 1.0.157, fixing three RustSec advisories in JSON parsing: `RawValue` map deserialization
+  skipped validation, deeply nested input could overflow the stack, and a `bool` map key could produce a non-UTF-8
+  error message.
+
+### Changed
+
+- Update `rmcp` to 3.15 and `tract-onnx` to 0.23.11, and refresh the lockfile, replacing yanked `serde`, `sha2` and
+  `pin-project-lite` releases.
+
 ### Removed
 
 - Intel macOS (`x86_64-apple-darwin`) is no longer supported: Apple Silicon (`aarch64-apple-darwin`) is the only macOS target, and `scripts/package-release.sh` rejects the Intel triple.

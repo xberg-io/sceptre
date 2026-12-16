@@ -1,17 +1,17 @@
 {
   "schema_version": "v1",
-  "source_hash": "blake3:aadc4455948b1d2e6a520b4d7e34033084aba362ccba70ac52c3395ac95b05b8",
+  "source_hash": "blake3:7fca3d111106819827d7e79d99def8964a08951ac063dc887a46965703fd3567",
   "outputs": {
     ".claude-plugin/plugin.json": {
-      "content_hash": "blake3:1c0c1e2d57ab6691d32596b22f4a4eda88fb549614e7d386ca147265b5c0b414",
+      "content_hash": "blake3:80d370f42e3906c49e370be0e655e1632435c28d3c52b0992cc71e92fa9995b7",
       "mode": "0644"
     },
     ".codex-plugin/plugin.json": {
-      "content_hash": "blake3:44f51d7ff7e4f6a01d1a66fea395262341f67da7f7cdbcb5b25d4a3ebe16fae8",
+      "content_hash": "blake3:c7a071fac937f3f29111d7ded8f115d4f61d251d1ede2ebbd17d8e90b4eeb58f",
       "mode": "0644"
     },
     ".cursor-plugin/plugin.json": {
-      "content_hash": "blake3:d364e077067a13307a6ba9ce1c1b37798037d63491509ef5e65e39ef7f546b92",
+      "content_hash": "blake3:159b2c1aa6b03b3f2a390f61f99df451fe223fb9ad6bf69b70f7f7fa8e4a0a33",
       "mode": "0644"
     },
     ".cursor-plugin/skills/sceptre-integrating-rust/SKILL.md": {
@@ -63,15 +63,15 @@
       "mode": "0644"
     },
     ".factory-plugin/plugin.json": {
-      "content_hash": "blake3:c8c4446e7630b3e5c1697fa8a81bb72ad2547908e223306405adbe912823bf25",
+      "content_hash": "blake3:64acfc287f119588dc8997eb429a94095edcadc840b32562955773eb39af030f",
       "mode": "0644"
     },
     ".hermes/package/pyproject.toml": {
-      "content_hash": "blake3:beef1c0f86a38f4de65011761ef3a7e51b32d3fd955fb153fd5643863e387eb2",
+      "content_hash": "blake3:a915ddec367715f3c7fb3f6504635061f060390445af41549ed9983a753c6ff6",
       "mode": "0644"
     },
     ".hermes/package/src/sceptre_hermes_plugin/__init__.py": {
-      "content_hash": "blake3:e06c63bebc5085effe6dea4105269734f4dbe6444e7c5baed66eb3b2cf94058c",
+      "content_hash": "blake3:a62e5e13ac64139b7eb1ebdcf5fe6014739604a0b166e410983f7ce517d424b1",
       "mode": "0644"
     },
     ".hermes/package/src/sceptre_hermes_plugin/hermes.py": {
@@ -79,7 +79,7 @@
       "mode": "0644"
     },
     ".hermes/package/src/sceptre_hermes_plugin/plugin.yaml": {
-      "content_hash": "blake3:52e2c0f316701a123d04b6a9d0662ec2b64b8632d638bae42652df82ba28e7f2",
+      "content_hash": "blake3:eb74dd26399081cdfff068bf96547d445bfa3ae9e6917954329f423f2f1df59e",
       "mode": "0644"
     },
     ".hermes/package/src/sceptre_hermes_plugin/skills/sceptre-integrating-rust/SKILL.md": {
@@ -131,7 +131,7 @@
       "mode": "0644"
     },
     ".hermes/plugins/sceptre/__init__.py": {
-      "content_hash": "blake3:e06c63bebc5085effe6dea4105269734f4dbe6444e7c5baed66eb3b2cf94058c",
+      "content_hash": "blake3:a62e5e13ac64139b7eb1ebdcf5fe6014739604a0b166e410983f7ce517d424b1",
       "mode": "0644"
     },
     ".hermes/plugins/sceptre/hermes.py": {
@@ -139,7 +139,7 @@
       "mode": "0644"
     },
     ".hermes/plugins/sceptre/plugin.yaml": {
-      "content_hash": "blake3:52e2c0f316701a123d04b6a9d0662ec2b64b8632d638bae42652df82ba28e7f2",
+      "content_hash": "blake3:eb74dd26399081cdfff068bf96547d445bfa3ae9e6917954329f423f2f1df59e",
       "mode": "0644"
     },
     ".hermes/plugins/sceptre/skills/sceptre-integrating-rust/SKILL.md": {
@@ -303,11 +303,11 @@
       "mode": "0644"
     },
     "gemini-extension.json": {
-      "content_hash": "blake3:4f94085e84697ed34ca91fe93d413b2167978b0e84ae84eee88c71b262797f20",
+      "content_hash": "blake3:210a03ba933e9b34ec09102012ca2b002dfd305913002c9377c419fe3063d39e",
       "mode": "0644"
     },
     "kimi.plugin.json": {
-      "content_hash": "blake3:bb77bb1bac1aa4cd3ae027787b2e4322f1062490b0328a2ebd518ee8315b9750",
+      "content_hash": "blake3:eee473f7c30baea9686d01a7e1458e612ee1f7a9a5803361158a41a37df63026",
       "mode": "0644"
     },
     "mcp.json": {
@@ -315,15 +315,15 @@
       "mode": "0644"
     },
     "package.json": {
-      "content_hash": "blake3:e1c79b9ae233043da7d787c186eb4a8a9b34fee1ce3cb081ee1c7f8d82068a49",
+      "content_hash": "blake3:86020c0c7d37a193675a5a413bd9d7b6d9d180a8057f5e540164f22d95ae7756",
       "mode": "0644"
     },
     "plugin.json": {
-      "content_hash": "blake3:9072b684192092389600ef0e808f6d40afa383668564d93503f61fbd2fb7c98d",
+      "content_hash": "blake3:e93592f1c7d31e093f54ab3f0d82471e59496e73b97159b8a530e65bd14fe0c1",
       "mode": "0644"
     },
     "scripts/mcp-launch.sh": {
-      "content_hash": "blake3:500e345d3e695f35f1bc13de7e8118599ddd01dbb0abaefb0645ff0570c39d17",
+      "content_hash": "blake3:1ffbd6703905d9a69bb0a12c0a377e2a946c499b5bbde2fcda4aecbeb359f540",
       "mode": "0755"
     },
     "skills/sceptre-integrating-rust/SKILL.md": {
