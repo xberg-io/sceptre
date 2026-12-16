@@ -22,7 +22,7 @@ requires = ["hatchling"]
 packages = ["python/sceptre_rs_tools"]
 
 [dependency-groups]
-dev = ["ruff>=0.6", "pytest>=8", "pyrefly>=1.4.0", "rapidfuzz>=3.14.6"]
+dev = ["ruff>=0.17.7", "pytest>=9.2.0", "pyrefly>=1.5.3", "rapidfuzz>=3.14.7"]
 # Heavy, opt-in export path: torch + easyocr drive the .pth->ONNX export and the
 # golden-fixture generation; onnxruntime validates each export against torch. Not
 # installed by default. ~keep
@@ -30,7 +30,7 @@ export = ["torch", "easyocr", "onnx", "onnxruntime", "numpy"]
 # Opt-in PDF rasterization dev tooling (see sceptre_rs_tools.rasterize, ADR 0034 follow-up).
 # `pillow` renders pypdfium2's bitmap output to PNG; kept out of `export` since that group is
 # the heavy torch/easyocr path and rasterization needs neither. ~keep
-corpus = ["pypdfium2>=4", "pillow>=10"]
+corpus = ["pypdfium2>=5.15.2", "pillow>=13.0.0"]
 
 [tool.uv]
 cache-keys = [{ file = "pyproject.toml" }]
