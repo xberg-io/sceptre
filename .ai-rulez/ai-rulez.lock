@@ -2,9 +2,9 @@
 # Refresh it with `ai-rulez lock`; `ai-rulez generate --locked` fails when it is stale.
 
 version = 1
-ai_rulez_version = '5.18.0'
+ai_rulez_version = '5.20.0'
 scope = 'all'
-tree = 'sha256:ff5acdbbd458ac41ce80b56a9b0c83c277e79d700798515b3ed522b5f583e187'
+tree = 'sha256:7ef63d95fe90e6cfa3ff1add200924b097340911359610ea8b50a0ecbc1d81b9'
 
 [[include]]
 name = 'xberg-cicd'
@@ -152,145 +152,145 @@ digest = 'sha256:2700d984ba10baa2e16ed19b48cc8fd5f7351776f2ce03f6712394d3912f91c
 name = 'plugin.hermes.package.src.sceptre_hermes_plugin.skills.sceptre'
 source = 'plugin/.hermes/package/src/sceptre_hermes_plugin/skills/sceptre'
 commit = ''
-digest = 'sha256:8f83834c08a84cac691c16723b660485dac016245f4bd3a866390dbdf3ffdd86'
+digest = 'sha256:dfcc2ef423a42dd0eed5aea64e22f3883c8dee003427346d6a8a5078c13cf29d'
 
 [[served]]
 name = 'plugin.hermes.package.src.sceptre_hermes_plugin.skills.sceptre-integrating-rust'
 source = 'plugin/.hermes/package/src/sceptre_hermes_plugin/skills/sceptre-integrating-rust'
 commit = ''
-digest = 'sha256:7167ab4e5299181d36a384b4dc8779787219a9f164aef82a83a58fe4a49e5abd'
+digest = 'sha256:c6b956d7172758e5188b62ade47ca1c44dc4d5e20ff01c4d9938070ecb7f0e14'
 
 [[served]]
 name = 'plugin.hermes.package.src.sceptre_hermes_plugin.skills.sceptre-managing-models'
 source = 'plugin/.hermes/package/src/sceptre_hermes_plugin/skills/sceptre-managing-models'
 commit = ''
-digest = 'sha256:b32739e9ab2731c6343453d7c4fef679b03fcd19444ea84019d2d3ff47d14fa4'
+digest = 'sha256:d5924527d5763723c68b086b5a74c63bee252e224de864d1018401c03eafb3d3'
 
 [[served]]
 name = 'plugin.hermes.package.src.sceptre_hermes_plugin.skills.sceptre-ocr-images'
 source = 'plugin/.hermes/package/src/sceptre_hermes_plugin/skills/sceptre-ocr-images'
 commit = ''
-digest = 'sha256:440651f9e1af9ef9cfbb4f405d326ace40ceb1441f9e9baa48216a6930ccb149'
+digest = 'sha256:026ec55f022dcca73d65d3f5c0ae7f544ec8e1d5bf5e2009749fdd55a3719deb'
 
 [[served]]
 name = 'plugin.hermes.package.src.sceptre_hermes_plugin.skills.sceptre-tuning-ocr'
 source = 'plugin/.hermes/package/src/sceptre_hermes_plugin/skills/sceptre-tuning-ocr'
 commit = ''
-digest = 'sha256:49867db47b70ade0b1e6d78e68d06ccd6f4ba4e9c1dcd694ec19b52861538207'
+digest = 'sha256:33f5bdeae308f22c12901c8f97032f6e888339f127a5b682399adca1aa10d024'
 
 [[served]]
 name = 'plugin.hermes.package.src.sceptre_hermes_plugin.skills.sceptre-using-the-mcp-server'
 source = 'plugin/.hermes/package/src/sceptre_hermes_plugin/skills/sceptre-using-the-mcp-server'
 commit = ''
-digest = 'sha256:430b757de2d1faaafc3a8c3b464ed7c6088754c6219d92dc3895f82cb127781a'
+digest = 'sha256:c9b2ed3198be051f94ced74077e00f5d4aaad2454221f07fcc5b8bc656851094'
 
 [[served]]
 name = 'plugin.hermes.plugins.sceptre.skills.sceptre'
 source = 'plugin/.hermes/plugins/sceptre/skills/sceptre'
 commit = ''
-digest = 'sha256:f4a9ea9a70448fc6ac7910f07b384772bd4625528bacebbc284b51a2efe3b494'
+digest = 'sha256:b2d07df6caabd7a57c6e3734ece79f8d5992ce746720ac13d462f0ab3b605d47'
 
 [[served]]
 name = 'plugin.hermes.plugins.sceptre.skills.sceptre-integrating-rust'
 source = 'plugin/.hermes/plugins/sceptre/skills/sceptre-integrating-rust'
 commit = ''
-digest = 'sha256:1240d8c12f485044bacdf56fb81da170ae63b9ec84cb025d049302eb5524d466'
+digest = 'sha256:51cb2671135430ac835b64eed614bdc5d8e1975f6bee05060bb35ead29ec6ade'
 
 [[served]]
 name = 'plugin.hermes.plugins.sceptre.skills.sceptre-managing-models'
 source = 'plugin/.hermes/plugins/sceptre/skills/sceptre-managing-models'
 commit = ''
-digest = 'sha256:a8ef495ed7a57659b12b6d77d1d1d3376e9685c1ae3df960be757355ca8d9686'
+digest = 'sha256:b76820ddd2401ada6f8d20dc79bccd889a7d56c534646eeff85b8d306d44cb6e'
 
 [[served]]
 name = 'plugin.hermes.plugins.sceptre.skills.sceptre-ocr-images'
 source = 'plugin/.hermes/plugins/sceptre/skills/sceptre-ocr-images'
 commit = ''
-digest = 'sha256:70cf239f30d6636485b20d8bee923da2d32745e247a17e4d378d67e107ba1f9e'
+digest = 'sha256:142426fe23383a8229cf11821b67181b1d92cdb621c7db572af0c472d3ec96c0'
 
 [[served]]
 name = 'plugin.hermes.plugins.sceptre.skills.sceptre-tuning-ocr'
 source = 'plugin/.hermes/plugins/sceptre/skills/sceptre-tuning-ocr'
 commit = ''
-digest = 'sha256:18d3605dec3be2b42aa853be449a8513b1ce3c3e8db21e3b544383618fabf0ff'
+digest = 'sha256:a1df5107bd33146bfd4639f1b865b1c891820d42cf97ac48343b36d6b2a2dd11'
 
 [[served]]
 name = 'plugin.hermes.plugins.sceptre.skills.sceptre-using-the-mcp-server'
 source = 'plugin/.hermes/plugins/sceptre/skills/sceptre-using-the-mcp-server'
 commit = ''
-digest = 'sha256:cea8e5ac215cd456b9564af52f55ad4f5c681c840707b11459d077e5483fe252'
+digest = 'sha256:50b351728aec6cef11a530a92bf942264210cd54ca38a8514e8b80efdc76a797'
 
 [[served]]
 name = 'plugin.opencode.skills.sceptre'
 source = 'plugin/.opencode/skills/sceptre'
 commit = ''
-digest = 'sha256:0025b445000bbc47478eead9e2221deafb47614228aa01edd651a78afb8b57ff'
+digest = 'sha256:4c0668b830953b34ff52aa4449c902162b71b5db4e91a4f8874ed520fe339a59'
 
 [[served]]
 name = 'plugin.opencode.skills.sceptre-integrating-rust'
 source = 'plugin/.opencode/skills/sceptre-integrating-rust'
 commit = ''
-digest = 'sha256:c24a7c6b9e9f8ae0dfb3bbb2dcce76cbf29b67afe7a9155f9ab8adabe6474dc7'
+digest = 'sha256:e50ddb522147b6c179e63117f1cd72d436db794d644e7bc92de875fa76390f7b'
 
 [[served]]
 name = 'plugin.opencode.skills.sceptre-managing-models'
 source = 'plugin/.opencode/skills/sceptre-managing-models'
 commit = ''
-digest = 'sha256:c74b6a6224a1d2c046e23078e057f5005489f1179086161aba8c05e0f6b8e03a'
+digest = 'sha256:41bc4c2e48472a3e86d31c55233d5fd17d1bfe8bd12866ff5d4d51eeb4cca65b'
 
 [[served]]
 name = 'plugin.opencode.skills.sceptre-ocr-images'
 source = 'plugin/.opencode/skills/sceptre-ocr-images'
 commit = ''
-digest = 'sha256:9ed656da10c2aa39f050c6fe5f26099962bc86d5171c850a07f4849bc230354a'
+digest = 'sha256:d7820e47cddb4ba77b6678a86aa4d09e2dbba2abead22f30512f4a0a76eb5e69'
 
 [[served]]
 name = 'plugin.opencode.skills.sceptre-tuning-ocr'
 source = 'plugin/.opencode/skills/sceptre-tuning-ocr'
 commit = ''
-digest = 'sha256:7798a5e36c28c1083bd9fc631c2ea6dfd79deb58ae3aefe344082ecdda6c7ea1'
+digest = 'sha256:1bff8d00dfeb5e183da3f35db8b0527a186b99670a07879b03bdb2f50ba9d2c1'
 
 [[served]]
 name = 'plugin.opencode.skills.sceptre-using-the-mcp-server'
 source = 'plugin/.opencode/skills/sceptre-using-the-mcp-server'
 commit = ''
-digest = 'sha256:0428317dbc9f145c2c158dd3139de7f37e4beaf6f122f0a33ebb5465ee8975bf'
+digest = 'sha256:2e38914fc495e2cbe2422e1158f37422eabf4f61d625c1f775d7c463e7e21a38'
 
 [[served]]
 name = 'plugin.skills.sceptre'
 source = 'plugin/skills/sceptre'
 commit = ''
-digest = 'sha256:d2ac5e2a25ac2ce8b781f3e766f3a8c05d74c21b2862e846182fed36f4aaf531'
+digest = 'sha256:352e2213431fe7ced9713f4cf9393e1501684b3c13edade52cb4e74942eb35ea'
 
 [[served]]
 name = 'plugin.skills.sceptre-integrating-rust'
 source = 'plugin/skills/sceptre-integrating-rust'
 commit = ''
-digest = 'sha256:c65353fe800b8baee518cea93b1d22762206886e37c1a4359cc1637cfd632abc'
+digest = 'sha256:0fb93c6a2ae4887eda716c6ca817f2a60754434640e9ad8350992a2dde932279'
 
 [[served]]
 name = 'plugin.skills.sceptre-managing-models'
 source = 'plugin/skills/sceptre-managing-models'
 commit = ''
-digest = 'sha256:244d8b26088166065a8c474d759371c9dc5909881820395df41c20712e7b25e7'
+digest = 'sha256:493567c5461317587b1c680ac4856776b26bb3b2f346af520f27d26dad372430'
 
 [[served]]
 name = 'plugin.skills.sceptre-ocr-images'
 source = 'plugin/skills/sceptre-ocr-images'
 commit = ''
-digest = 'sha256:6e2c72a3e296a173c55f7dc9bd4095028c2ce8866c8f7f3d3ffcd4c31b6fa963'
+digest = 'sha256:1358864777c1064340c7e581cef12f90800a4164b399f038a5283fa5f2c7c52e'
 
 [[served]]
 name = 'plugin.skills.sceptre-tuning-ocr'
 source = 'plugin/skills/sceptre-tuning-ocr'
 commit = ''
-digest = 'sha256:c8a0a57211a62db0b66937e3ee170b2e9fec98f105fd91c015a1ac4e6254d440'
+digest = 'sha256:9dcfdd5dc62487f076044e68a4a0fa3d10dd041010e46de01b72512cc3a3c490'
 
 [[served]]
 name = 'plugin.skills.sceptre-using-the-mcp-server'
 source = 'plugin/skills/sceptre-using-the-mcp-server'
 commit = ''
-digest = 'sha256:7e480e0be010980205c2d706d30345f51f909fe46b6a1792fd30dcb102ff8a3f'
+digest = 'sha256:08f43080755fa93b7b48f398ac7f5f723e823856133b37be1a7c515294b09258'
 
 [[served]]
 name = 'poly-lint-format'
@@ -314,25 +314,25 @@ digest = 'sha256:fd1f7c0c49c464e7abe507d83eb46d21c653b058b1bd0da980c025e70870702
 name = 'sceptre'
 source = 'skills/sceptre'
 commit = ''
-digest = 'sha256:cdb3d7f1b5c61ae46d2aa9c0f5c1c1e94afa406e8a4cb8ac2a828daa0a66391e'
+digest = 'sha256:21289f45d9c2cb7c004ad26eb2dc85d394c9839f244e87a9ce46a573be556600'
 
 [[served]]
 name = 'sceptre-integrating-rust'
 source = 'skills/sceptre-integrating-rust'
 commit = ''
-digest = 'sha256:eb35f8fff43bcaf39e770be0a176eeb7104666b2b0faa4c6c277582fda10a6f5'
+digest = 'sha256:54158690b64dff0d8ee08df0ef8bf57340fd906a975de3eeff814deb3f3f8a46'
 
 [[served]]
 name = 'sceptre-managing-models'
 source = 'skills/sceptre-managing-models'
 commit = ''
-digest = 'sha256:a36f2879acc29aa5cfea62facd2a8f82473c145788f05dfe3531095135c0cec8'
+digest = 'sha256:5258998db4398e70672909787e8d5e3b12637171e157a1e3b66bf2e41f737a98'
 
 [[served]]
 name = 'sceptre-ocr-images'
 source = 'skills/sceptre-ocr-images'
 commit = ''
-digest = 'sha256:ea3aea233eea38af6f99d43247e58235cc8c136cdda8ed404576f6986c569ffc'
+digest = 'sha256:c8cb16cd86e3177fd7de16c38c1af17bd2b804aa898fbdb84cf8a42aef450276'
 
 [[served]]
 name = 'sceptre-release'
@@ -344,13 +344,13 @@ digest = 'sha256:2f0d0b82484747eb5c3ded59a8379ea4c8f6ef898ca0a73ce40a90e5c6f06b5
 name = 'sceptre-tuning-ocr'
 source = 'skills/sceptre-tuning-ocr'
 commit = ''
-digest = 'sha256:c5e5182ecb7f2478f605a58b823c6b502feb2e86c15ab78f8d1143147966318a'
+digest = 'sha256:946e03e87ab4f9920490e872878d5baaa991906c332feb35ffaa1f56e7d79c51'
 
 [[served]]
 name = 'sceptre-using-the-mcp-server'
 source = 'skills/sceptre-using-the-mcp-server'
 commit = ''
-digest = 'sha256:84d31017c0faa7bd88ee9aa56504b1a20b587d0b68c48833229419ab8e91dd3f'
+digest = 'sha256:4ab172d1edeb44378b84c09b12ad39a0649ed0934cec9c714beb73e1722a9d6d'
 
 [[served]]
 name = 'scoop-distribution'
