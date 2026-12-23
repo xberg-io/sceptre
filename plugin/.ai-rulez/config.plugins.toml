@@ -20,9 +20,12 @@ description = "Local OCR with CRAFT detection and multilingual CRNN recognition.
 homepage = "https://xberg.io"
 repository = "https://github.com/xberg-io/sceptre"
 license = "MIT"
+brand_color = "#00E0C2"
+icon = "./assets/icon.svg"
+logo = "./assets/logo.svg"
 keywords = ["ocr", "images", "text-recognition", "mcp"]
 
-include = ["scripts/**"]
+include = ["scripts/**", "assets/**"]
 
 [plugin.author]
 name = "Kreuzberg, Inc."
@@ -58,6 +61,9 @@ default_prompt = ["Read text from this image", "Inspect available OCR models", "
 website_url = "https://xberg.io"
 privacy_policy_url = "https://xberg.io/privacy"
 terms_of_service_url = "https://xberg.io/terms"
+composer_icon = "./assets/icon.svg"
+logo = "./assets/logo.svg"
+brand_color = "#00E0C2"
 
 [plugin.hermes]
 dependencies = ["mcp==1.28.1", "PyYAML==6.0.3"]

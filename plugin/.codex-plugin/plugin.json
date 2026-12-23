@@ -34,6 +34,9 @@
     ],
     "websiteURL": "https://xberg.io",
     "privacyPolicyURL": "https://xberg.io/privacy",
-    "termsOfServiceURL": "https://xberg.io/terms"
+    "termsOfServiceURL": "https://xberg.io/terms",
+    "brandColor": "#00E0C2",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg"
   }
 }

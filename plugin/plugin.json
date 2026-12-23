@@ -20,10 +20,12 @@
   "extensions": {
     "com.openai": {
       "interface": {
+        "brandColor": "#00E0C2",
         "capabilities": [
           "Read"
         ],
         "category": "developer-tools",
+        "composerIcon": "./assets/icon.svg",
         "defaultPrompt": [
           "Read text from this image",
           "Inspect available OCR models",
@@ -31,6 +33,7 @@
         ],
         "developerName": "Kreuzberg, Inc.",
         "displayName": "Sceptre",
+        "logo": "./assets/logo.svg",
         "longDescription": "Recognize text in local images with CRAFT detection and CRNN recognition. Includes image OCR, model management, tuning, Rust API and MCP skills. The plugin launches a pinned sceptre release through its MCP launcher.",
         "privacyPolicyURL": "https://xberg.io/privacy",
         "shortDescription": "Local multilingual image OCR",

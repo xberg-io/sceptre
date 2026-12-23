@@ -17,6 +17,7 @@
     "text-recognition",
     "mcp"
   ],
+  "logo": "assets/logo.svg",
   "skills": "./skills/",
   "mcpServers": {
     "sceptre": {

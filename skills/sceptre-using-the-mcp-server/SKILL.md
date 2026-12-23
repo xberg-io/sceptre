@@ -6,7 +6,7 @@ name: sceptre-using-the-mcp-server
 <!--
 AI-RULEZ :: GENERATED FILE — DO NOT EDIT
 Content-Hash: blake3:0c4b7b53db64ffd289b22f94f4678cc5048e115da76008a08c14aecede596b41
-Source-Hash: blake3:7fca3d111106819827d7e79d99def8964a08951ac063dc887a46965703fd3567
+Source-Hash: blake3:e19fdb258efa97f5faafba48bb2d34bfd9ff2335c4b2b7f0a28be324c360a621
 Schema-Version: v1
 -->
 

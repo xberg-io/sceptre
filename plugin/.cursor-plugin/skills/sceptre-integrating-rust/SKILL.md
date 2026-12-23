@@ -6,7 +6,7 @@ name: sceptre-integrating-rust
 <!--
 AI-RULEZ :: GENERATED FILE — DO NOT EDIT
 Content-Hash: blake3:8a2764e592fca4078d462d08b57a3bed76460dc415af41bc7ff745857663b731
-Source-Hash: blake3:7fca3d111106819827d7e79d99def8964a08951ac063dc887a46965703fd3567
+Source-Hash: blake3:e19fdb258efa97f5faafba48bb2d34bfd9ff2335c4b2b7f0a28be324c360a621
 Schema-Version: v1
 -->
 

@@ -15,5 +15,8 @@
     "images",
     "text-recognition",
     "mcp"
-  ]
+  ],
+  "brandColor": "#00E0C2",
+  "icon": "./assets/icon.svg",
+  "logo": "./assets/logo.svg"
 }

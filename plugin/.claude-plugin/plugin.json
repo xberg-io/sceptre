@@ -1,5 +1,6 @@
 {
   "name": "sceptre",
+  "displayName": "Sceptre",
   "description": "Local OCR with CRAFT detection and multilingual CRNN recognition.",
   "version": "0.11.0",
   "author": {
@@ -16,6 +17,7 @@
     "text-recognition",
     "mcp"
   ],
+  "icon": "./assets/logo.svg",
   "mcpServers": {
     "sceptre": {
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/mcp-launch.sh",
