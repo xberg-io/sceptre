@@ -294,4 +294,4 @@ blake3 = "2b40775cce72d6876d81ab35b6b8c2f15df2df08003dfbfa7e9ee0cad055b074"
 [adrs."adrs/0058-adopt-a-host-built-onnx-runtime-environment.md"]
 number = 58
 status = "accepted"
-blake3 = "74bc7b729c16feaf0a7ea9587c1ff87e7d9f8461ca5bcdad81c5b56d8db57bc5"
+blake3 = "b63681d75547315ea4985060bcdcb473904008f4782278992928f0fb2038b39b"

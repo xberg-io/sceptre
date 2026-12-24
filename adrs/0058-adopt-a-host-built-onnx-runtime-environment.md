@@ -29,6 +29,9 @@ a clone in the same cell ADR 0046 introduced. The first environment retained win
 later adoption returns `false`. Without a call the behavior is that of ADR 0046, which this
 amends only by adding the hand-over.
 
+Sceptre's sessions ignore the environment's default execution providers. ONNX Runtime would
+otherwise add them to every session, and a session reported as CPU could run on another device.
+
 No separate shared-pool entry point is needed: `ort` 2.0.0-rc.15 disables per-session threads
 when the session's environment has a global thread pool.
 
@@ -36,13 +39,14 @@ when the session's environment has a global thread pool.
 
 * Good, because Sceptre and other `ort` consumers can share one environment and thread pool
   regardless of which of them the host initializes first.
-* Bad, because the adopted environment's settings, including its default execution providers,
-  also apply to Sceptre's sessions.
+* Good, because `model.accelerator` alone still selects where Sceptre runs.
+* Bad, because the adopted environment's global thread pool replaces Sceptre's per-session
+  thread budget.
 * Bad, because a host that calls after Sceptre's first ORT use must use `ort_environment()`
   instead.
 
 ### Confirmation
 
 `crates/sceptre/tests/ort_environment.rs` covers, each in a fresh process, adoption before
-first use, adoption after a failed environment request and refusal once an environment is
-retained.
+first use, adoption after a failed environment request, refusal once an environment is
+retained, and a CPU model load that ignores the environment's execution provider.

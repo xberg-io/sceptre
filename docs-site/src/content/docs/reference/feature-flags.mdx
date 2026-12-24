@@ -78,7 +78,8 @@ A Rust host that builds its own ONNX Runtime environment, for example with a glo
 passes it to `sceptre::adopt_ort_environment(&environment)` before Sceptre's first ORT use. This works
 with every `ort` provisioning strategy. The call returns `false` when Sceptre already holds an
 environment. Under a global thread pool, `ConcurrencyConfig`'s per-session thread budget does not apply
-to ONNX Runtime.
+to ONNX Runtime. Sceptre ignores the environment's default execution providers; `model.accelerator`
+selects the device.
 
 ## Targets with no prebuilt ONNX Runtime
 

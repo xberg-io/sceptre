@@ -82,10 +82,9 @@ pub fn environment() -> Result<&'static Environment> {
 /// build a second one. Call this before the first model load, runtime probe or
 /// [`crate::ort_environment`] request. Sceptre keeps a clone for the life of the process.
 ///
-/// Sessions then follow that environment's settings. With a global thread pool they run on
-/// it, and Sceptre's per-session thread budget has no effect on ONNX Runtime. Default
-/// execution providers of the environment are registered after the one selected by
-/// `model.accelerator`.
+/// With a global thread pool, sessions run on it and Sceptre's per-session thread budget has
+/// no effect on ONNX Runtime. Default execution providers of the environment are ignored:
+/// only `model.accelerator` selects where Sceptre runs.
 ///
 /// Returns `false`, leaving the retained environment unchanged, when Sceptre already holds
 /// one, whether it created it or adopted it earlier.

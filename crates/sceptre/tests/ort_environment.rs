@@ -177,6 +177,61 @@ fn should_recover_by_adopting_the_external_environment_after_a_failed_request() 
     );
 }
 
+/// ONNX Runtime rejects the unknown CoreML option, so a session that takes over the environment's
+/// providers stops there instead of at the unreadable model bytes.
+#[cfg(all(feature = "ort-coreml", target_os = "macos"))]
+#[test]
+fn should_ignore_the_execution_providers_of_an_adopted_environment() {
+    use ort::ep::ArbitrarilyConfigurableExecutionProvider;
+    use sceptre::{Language, ModelArtifact, ModelProvider, OcrConfig, Reader};
+
+    struct UnreadableModels;
+
+    impl ModelProvider for UnreadableModels {
+        fn detector(&self) -> sceptre::Result<ModelArtifact> {
+            Ok(ModelArtifact::Bytes(Arc::from(&b"not a model"[..])))
+        }
+
+        fn recognizer(&self, _language: Language) -> sceptre::Result<ModelArtifact> {
+            self.detector()
+        }
+    }
+
+    isolated(
+        "should_ignore_the_execution_providers_of_an_adopted_environment",
+        || {
+            let provider = ort::ep::CoreML::default()
+                .with_arbitrary_config("NotAnOption", "1")
+                .build()
+                .error_on_failure();
+            let external = ort::init()
+                .with_execution_providers([provider])
+                .build()
+                .expect("build the host environment");
+            assert!(adopt_ort_environment(&external));
+
+            let mut config = OcrConfig::default();
+            config.model.backend = Backend::Ort;
+            config.model.accelerator = Accelerator::Cpu;
+            let Err(error) = Reader::builder()
+                .config(config)
+                .model_provider(Arc::new(UnreadableModels))
+                .build_warmed()
+            else {
+                panic!("unreadable model bytes must not load");
+            };
+
+            let source = std::error::Error::source(&error)
+                .expect("preserve the native error")
+                .to_string();
+            assert!(
+                source.contains("rotobuf"),
+                "the model bytes must be the failure: {source}"
+            );
+        },
+    );
+}
+
 #[test]
 fn should_refuse_adoption_once_an_environment_is_retained() {
     isolated("should_refuse_adoption_once_an_environment_is_retained", || {
