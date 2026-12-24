@@ -3,7 +3,8 @@
 use std::process::Command;
 use std::sync::{Arc, Barrier};
 
-use sceptre::{Accelerator, Backend, ModelConfig, ort_environment, runtime_info_for};
+use ort::AsPointer;
+use sceptre::{Accelerator, Backend, ModelConfig, adopt_ort_environment, ort_environment, runtime_info_for};
 
 const CHILD_TEST_ENV: &str = "SCEPTRE_ORT_ENVIRONMENT_CHILD_TEST";
 const CONCURRENT_CALLERS: usize = 8;
@@ -135,13 +136,58 @@ fn should_preserve_context_when_an_external_caller_initialized_an_environment() 
                 .build()
                 .expect("initialize an uncoordinated external environment");
             let _builder = ort::session::Session::builder(&environment).expect("create external session options");
-            let error = ort_environment().expect_err("an external environment cannot be adopted");
+            let error = ort_environment().expect_err("an environment that was not handed over is not discovered");
             assert!(matches!(&error, sceptre::OcrError::Inference { .. }));
             assert!(error.to_string().contains("create an ONNX Runtime environment"));
             let source = std::error::Error::source(&error).expect("preserve the native error as the source");
             assert_eq!(source.to_string(), "only one environment is allowed per process");
         },
     );
+}
+
+#[test]
+fn should_use_the_environment_adopted_before_first_use() {
+    isolated("should_use_the_environment_adopted_before_first_use", || {
+        let external = ort::init().build().expect("build the host environment");
+        let native = external.ptr();
+        assert!(adopt_ort_environment(&external));
+        assert!(!adopt_ort_environment(&external), "a second adoption must be refused");
+        drop(external);
+
+        let environment = ort_environment().expect("return the adopted environment");
+        assert_eq!(environment.ptr(), native);
+        let _builder = ort::session::Session::builder(environment).expect("create native session options");
+        assert_usable_runtime();
+    });
+}
+
+#[test]
+fn should_recover_by_adopting_the_external_environment_after_a_failed_request() {
+    isolated(
+        "should_recover_by_adopting_the_external_environment_after_a_failed_request",
+        || {
+            let external = ort::init().build().expect("build the host environment");
+            let _error = ort_environment().expect_err("a second environment cannot be built");
+            assert!(adopt_ort_environment(&external));
+
+            let environment = ort_environment().expect("return the adopted environment");
+            assert_eq!(environment.ptr(), external.ptr());
+            assert_usable_runtime();
+        },
+    );
+}
+
+#[test]
+fn should_refuse_adoption_once_an_environment_is_retained() {
+    isolated("should_refuse_adoption_once_an_environment_is_retained", || {
+        let environment = ort_environment().expect("initialize the shared environment");
+        assert!(!adopt_ort_environment(environment));
+        assert!(std::ptr::eq(
+            environment,
+            ort_environment().expect("reuse the environment")
+        ));
+        assert_usable_runtime();
+    });
 }
 
 #[cfg(all(

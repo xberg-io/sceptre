@@ -16,6 +16,10 @@ use ort::value::Tensor as OrtTensor;
 use super::{BackendOptions, ModelBackend, Tensor, buffer, ort_ep};
 use crate::error::{OcrError, Result};
 
+/// ONNX Runtime allows one environment per process and it must outlive every session,
+/// so whichever of [`environment`] and [`adopt_environment`] fills this first wins.
+static ENVIRONMENT: OnceCell<Environment> = OnceCell::new();
+
 /// Preload a native ONNX Runtime before initializing the shared environment.
 ///
 /// With Sceptre's `ort-dynamic` feature, this passes `selected_path` to the loader
@@ -54,20 +58,39 @@ pub fn preload_ort_runtime(selected_path: impl AsRef<std::path::Path>) -> Result
 /// instead of calling `ort::init().build()` independently. The environment remains alive
 /// for the process lifetime and can be requested concurrently.
 ///
-/// This function does not adopt an environment initialized elsewhere. See ADR 0046 for
-/// the environment lifetime required by ONNX Runtime.
+/// This function does not discover an environment initialized elsewhere; hand one over with
+/// [`crate::adopt_ort_environment`]. See ADR 0046 for the environment lifetime required by
+/// ONNX Runtime.
 ///
 /// # Errors
 ///
 /// Returns an inference error with its underlying cause if environment initialization
-/// fails, including when an independent caller has already initialized an environment.
+/// fails, including when an independent caller has already initialized an environment
+/// that was not adopted.
 pub fn environment() -> Result<&'static Environment> {
-    static ENVIRONMENT: OnceCell<Environment> = OnceCell::new();
     ENVIRONMENT.get_or_try_init(|| {
         ort::init()
             .build()
             .map_err(|error| inference_error("create an ONNX Runtime environment", error))
     })
+}
+
+/// Make Sceptre use an ONNX Runtime environment the host application already built.
+///
+/// ONNX Runtime allows one environment per process, so a host that builds its own, for
+/// example with a global thread pool, must hand it to Sceptre rather than let Sceptre
+/// build a second one. Call this before the first model load, runtime probe or
+/// [`crate::ort_environment`] request. Sceptre keeps a clone for the life of the process.
+///
+/// Sessions then follow that environment's settings. With a global thread pool they run on
+/// it, and Sceptre's per-session thread budget has no effect on ONNX Runtime. Default
+/// execution providers of the environment are registered after the one selected by
+/// `model.accelerator`.
+///
+/// Returns `false`, leaving the retained environment unchanged, when Sceptre already holds
+/// one, whether it created it or adopted it earlier.
+pub fn adopt_environment(environment: &Environment) -> bool {
+    ENVIRONMENT.set(environment.clone()).is_ok()
 }
 
 /// ONNX Runtime session wrapper.
