@@ -51,15 +51,15 @@ no ONNX Runtime at all.
 
 ### Features
 
-| Feature | Description |
-| ------- | ----------- |
-| **Parity accuracy** | Validated against real EasyOCR output across the gen2 scripts — English, Latin, Simplified Chinese, Japanese, Korean, Cyrillic, Telugu, Kannada — on text (word/char-F1) and boxes (IoU), held to a per-image floor rather than character-for-character equality |
-| **Faster, warm or cold** | Higher throughput than EasyOCR warm on the same corpus; even a cold, one-shot CLI run beats EasyOCR's already-loaded reader ([measured figures](#benchmarks)) |
-| **No Python, no torch** | No interpreter, no multi-gigabyte runtime, no process to keep warm; peak memory is dominated by the CRAFT detector both engines share, so it scales with page size — see [benchmarks](#benchmarks) |
-| **One binary, no Python** | A single self-contained executable. Models download once, cache locally, and run offline thereafter — nothing to `pip install`, no interpreter to ship |
-| **Three surfaces** | The same engine as a Rust library, a CLI (`sceptre`), and an MCP server for agents |
-| **Three backends, one seam** | ONNX Runtime (`ort`) for native speed, pure-Rust ONNX (`tract`) for WASM / Android, and `candle` for a GPU or a build with no ONNX Runtime at all |
-| **Pure-Rust image decoding** | PNG, JPEG, BMP, GIF, TIFF, WebP, and NetPBM |
+| Feature                      | Description                                                                                                                                                                                                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Parity accuracy**          | Validated against real EasyOCR output across the gen2 scripts — English, Latin, Simplified Chinese, Japanese, Korean, Cyrillic, Telugu, Kannada — on text (word/char-F1) and boxes (IoU), held to a per-image floor rather than character-for-character equality |
+| **Faster, warm or cold**     | Higher throughput than EasyOCR warm on the same corpus; even a cold, one-shot CLI run beats EasyOCR's already-loaded reader ([measured figures](#benchmarks))                                                                                                    |
+| **No Python, no torch**      | No interpreter, no multi-gigabyte runtime, no process to keep warm; peak memory is dominated by the CRAFT detector both engines share, so it scales with page size — see [benchmarks](#benchmarks)                                                               |
+| **One binary, no Python**    | A single self-contained executable. Models download once, cache locally, and run offline thereafter — nothing to `pip install`, no interpreter to ship                                                                                                           |
+| **Three surfaces**           | The same engine as a Rust library, a CLI (`sceptre`), and an MCP server for agents                                                                                                                                                                               |
+| **Three backends, one seam** | ONNX Runtime (`ort`) for native speed, pure-Rust ONNX (`tract`) for WASM / Android, and `candle` for a GPU or a build with no ONNX Runtime at all                                                                                                                |
+| **Pure-Rust image decoding** | PNG, JPEG, BMP, GIF, TIFF, WebP, and NetPBM                                                                                                                                                                                                                      |
 
 <p align="center"><strong>⭐ Star this repo to show your support — it helps others discover sceptre.</strong></p>
 
@@ -152,10 +152,10 @@ sceptre mcp --lang english
 sceptre mcp --lang english --detect-orientation   # whole-page orientation pre-pass for rotated scans
 ```
 
-| Tool | Parameter | Type | Description |
-| --- | --- | --- | --- |
-| `readtext` | `image_path` | string (required) | Filesystem path to the image to run OCR over. |
-| `readtext` | `detail` | bool (optional, default `true`) | When `false`, only line text is returned (no box/confidence). |
+| Tool       | Parameter    | Type                            | Description                                                   |
+| ---------- | ------------ | ------------------------------- | ------------------------------------------------------------- |
+| `readtext` | `image_path` | string (required)               | Filesystem path to the image to run OCR over.                 |
+| `readtext` | `detail`     | bool (optional, default `true`) | When `false`, only line text is returned (no box/confidence). |
 
 `--lang`, `--backend`, `--threads`, and `--detect-orientation` (plus its `--orientation-probe-canvas-size`
 / `--orientation-margin` knobs) configure the `Reader` the server is started with — they are not
@@ -175,6 +175,7 @@ CRAFT detector both engines share, so its ratio narrows toward parity as page si
 The table below is generated from [`benchmarks/published/latest.json`](benchmarks/published/latest.json)
 by `mise run python:publish`; CI fails if the two drift apart. Do not edit it by hand.
 
+<!-- prettier-ignore-start -->
 <!-- generated:benchmark-headline:start -->
 
 | Engine | Throughput (img/s) | Peak RSS | Mean CER | Mean token-F1 |
@@ -188,6 +189,7 @@ runner-medium (Linux/x86_64), over 40 of 43 corpus entries. Regenerate with `mis
 `mise run python:publish`.
 
 <!-- generated:benchmark-headline:end -->
+<!-- prettier-ignore-end -->
 
 The accuracy columns are the parity check — sceptre and EasyOCR land on the same reading of the
 corpus; the speedup is the win. Even a cold, one-shot CLI run, which pays model load on every
@@ -203,11 +205,11 @@ is a different measurement, not a faster one. Select one with `--accelerator` or
 `model.accelerator`; which values a backend accepts differs, because `ort` reaches hardware through
 ONNX Runtime execution providers while `candle` addresses devices directly:
 
-| Backend | Accelerators | Cargo feature |
-| --- | --- | --- |
-| `ort` | `coreml`, `directml`, `cuda` | `ort-coreml`, `ort-directml`, `ort-cuda` |
-| `tract` | — (CPU only) | — |
-| `candle` | `metal`, `cuda` | `candle-metal`, `candle-cuda` |
+| Backend  | Accelerators                 | Cargo feature                            |
+| -------- | ---------------------------- | ---------------------------------------- |
+| `ort`    | `coreml`, `directml`, `cuda` | `ort-coreml`, `ort-directml`, `ort-cuda` |
+| `tract`  | — (CPU only)                 | —                                        |
+| `candle` | `metal`, `cuda`              | `candle-metal`, `candle-cuda`            |
 
 For `ort` the linked ONNX Runtime build must also carry the provider. An **explicitly requested**
 accelerator that cannot be used is a hard error, not a silent fall back to CPU — only `auto` is
@@ -257,18 +259,18 @@ Hugging Face org (Apache-2.0; see [`adrs/0025`](adrs/0025-first-party-onnx-expor
 
 ## Feature flags
 
-| Feature | Enables | Library | CLI |
-| --- | --- | --- | --- |
-| `ort` | Native ONNX Runtime backend (desktop / server), provisioning-agnostic | ✓ | — |
-| `ort-bundled` | `ort` with a prebuilt runtime fetched at build time (zero-config) | ✓ | **default** |
-| `ort-dynamic` | `ort` loading `libonnxruntime` at runtime via `ORT_DYLIB_PATH` (no build-time download) | ✓ | ✓ |
-| `tract` | Pure-Rust ONNX backend (WASM / Android), selected at runtime with `--backend tract` | ✓ | ✓ |
-| `download` | Runtime model download + cache from Hugging Face | ✓ | **default** |
-| `mcp` | MCP (`rmcp`) server surface | ✓ | ✓ |
-| `ort-coreml` / `ort-directml` / `ort-cuda` | Compile in the matching ONNX Runtime execution provider for `model.accelerator` | ✓ | ✓ |
-| `candle` | Native-tensor backend needing no ONNX Runtime, selected at runtime with `--backend candle` (see ADR 0031) | ✓ | ✓ |
-| `candle-metal` / `candle-cuda` | Compile in the matching GPU device for `model.accelerator` on the `candle` backend | ✓ | ✓ |
-| `bench` | Exposes the crate's internal hot paths through a `bench` seam for criterion benchmarking (see ADR 0015) | ✓ | — |
+| Feature                                    | Enables                                                                                                   | Library | CLI         |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ------- | ----------- |
+| `ort`                                      | Native ONNX Runtime backend (desktop / server), provisioning-agnostic                                     | ✓       | —           |
+| `ort-bundled`                              | `ort` with a prebuilt runtime fetched at build time (zero-config)                                         | ✓       | **default** |
+| `ort-dynamic`                              | `ort` loading `libonnxruntime` at runtime via `ORT_DYLIB_PATH` (no build-time download)                   | ✓       | ✓           |
+| `tract`                                    | Pure-Rust ONNX backend (WASM / Android), selected at runtime with `--backend tract`                       | ✓       | ✓           |
+| `download`                                 | Runtime model download + cache from Hugging Face                                                          | ✓       | **default** |
+| `mcp`                                      | MCP (`rmcp`) server surface                                                                               | ✓       | ✓           |
+| `ort-coreml` / `ort-directml` / `ort-cuda` | Compile in the matching ONNX Runtime execution provider for `model.accelerator`                           | ✓       | ✓           |
+| `candle`                                   | Native-tensor backend needing no ONNX Runtime, selected at runtime with `--backend candle` (see ADR 0031) | ✓       | ✓           |
+| `candle-metal` / `candle-cuda`             | Compile in the matching GPU device for `model.accelerator` on the `candle` backend                        | ✓       | ✓           |
+| `bench`                                    | Exposes the crate's internal hot paths through a `bench` seam for criterion benchmarking (see ADR 0015)   | ✓       | —           |
 
 The library ships `default = []`. The CLI ships `default = ["ort-bundled", "download"]`, so
 `cargo install sceptre-cli --locked` produces a self-contained binary; `--features ort-dynamic` overrides the

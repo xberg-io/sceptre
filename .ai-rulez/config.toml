@@ -30,7 +30,6 @@ builtins = [
 [header]
 style = "minimal"
 
-
 [[includes]]
 name = "xberg-core"
 source = 'https://github.com/xberg-io/agent-conventions.git'
@@ -69,7 +68,6 @@ serve_skills = true
 read_only = true
 discover_skills = "repo"
 tools = ["find_skill", "load_skill"]
-
 
 [codex]
 project_doc_max_bytes = 65536

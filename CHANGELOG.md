@@ -266,7 +266,7 @@ changes below.
 ### Added
 
 - **An opt-in megapixel budget for detection.** `DetectionConfig::max_megapixels` (default
-  `None`, plus `--max-megapixels`) bounds the padded CRAFT input's *area*, composing with
+  `None`, plus `--max-megapixels`) bounds the padded CRAFT input's _area_, composing with
   `canvas_size` and `mag_ratio` as a minimum. Peak memory tracks area, not the longest side:
   fitted over 91 (image, canvas) points, `RSS_MB ≈ 1063 × megapixels + 326` at R² 0.984 against
   0.847 for a longest-side fit, and two images sharing a longest side can differ 2× in area. On a
@@ -352,11 +352,11 @@ changes below.
 - **The benchmark's peak-RSS gate now measures sceptre, not a ratio against EasyOCR.** The old
   floor divided EasyOCR's max-over-batches by sceptre's, each taken independently, so it could
   publish a quotient of two measurements that never co-occurred — and because peak RSS is
-  dominated by the CRAFT detector *both* engines run, the ratio tends toward 1 as pages grow,
+  dominated by the CRAFT detector _both_ engines run, the ratio tends toward 1 as pages grow,
   making it a gate on corpus image sizes. It is replaced by an absolute ceiling on sceptre's own
   warm peak RSS against the committed baseline for the same `(os, arch, runner_label)`; every way
   of failing to evaluate it is a breach that names the host, because "unmeasurable" must not read
-  as "fine". The cross-engine ratio survives as a *reported* figure, now a per-image median over
+  as "fine". The cross-engine ratio survives as a _reported_ figure, now a per-image median over
   correctly paired records rather than a quotient of two corpus maxima, and the published table
   names the statistic. Published artifacts move to `schema_version` 2. See
   [ADR 0042](adrs/0042-host-scoped-benchmark-floors.md).
