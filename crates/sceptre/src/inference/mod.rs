@@ -31,6 +31,8 @@ mod runtime;
 mod tract_backend;
 
 #[cfg(feature = "ort")]
+pub use ort_backend::adopt_environment as adopt_ort_environment;
+#[cfg(feature = "ort")]
 pub use ort_backend::environment as ort_environment;
 #[cfg(all(feature = "ort", not(all(target_family = "wasm", target_os = "unknown"))))]
 pub use ort_backend::preload_ort_runtime;

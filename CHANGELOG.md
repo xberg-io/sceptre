@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `adopt_ort_environment` hands Sceptre an ONNX Runtime environment that the host application already built. ONNX
+  Runtime allows one environment per process, so a host with its own global thread pool can now share it.
+
 ## [0.11.0] - 2026-12-16
 
 ### Removed

@@ -35,6 +35,9 @@ struct Provider {
 /// which for [`Accelerator::Auto`] may be [`Accelerator::Cpu`] when no candidate
 /// could be registered.
 ///
+/// Default providers of an adopted environment are switched off: ONNX Runtime would add
+/// them when the session is created, so a session reported as CPU could run elsewhere.
+///
 /// Call this before setting the graph optimization level: ONNX Runtime applies
 /// EP-aware layout transforms during optimization, so the providers must already
 /// be attached to the session options.
@@ -42,6 +45,11 @@ pub(crate) fn apply_accelerator(
     builder: SessionBuilder,
     accelerator: Accelerator,
 ) -> Result<(SessionBuilder, Accelerator)> {
+    let builder = builder.with_no_environment_execution_providers().map_err(|error| {
+        OcrError::inference(format!(
+            "ONNX Runtime backend failed to ignore the environment's execution providers: {error}"
+        ))
+    })?;
     match accelerator {
         Accelerator::Cpu => Ok((builder, Accelerator::Cpu)),
         Accelerator::Auto => Ok(register_preferred(builder)),

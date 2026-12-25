@@ -3,7 +3,8 @@
 use std::process::Command;
 use std::sync::{Arc, Barrier};
 
-use sceptre::{Accelerator, Backend, ModelConfig, ort_environment, runtime_info_for};
+use ort::AsPointer;
+use sceptre::{Accelerator, Backend, ModelConfig, adopt_ort_environment, ort_environment, runtime_info_for};
 
 const CHILD_TEST_ENV: &str = "SCEPTRE_ORT_ENVIRONMENT_CHILD_TEST";
 const CONCURRENT_CALLERS: usize = 8;
@@ -135,13 +136,113 @@ fn should_preserve_context_when_an_external_caller_initialized_an_environment() 
                 .build()
                 .expect("initialize an uncoordinated external environment");
             let _builder = ort::session::Session::builder(&environment).expect("create external session options");
-            let error = ort_environment().expect_err("an external environment cannot be adopted");
+            let error = ort_environment().expect_err("an environment that was not handed over is not discovered");
             assert!(matches!(&error, sceptre::OcrError::Inference { .. }));
             assert!(error.to_string().contains("create an ONNX Runtime environment"));
             let source = std::error::Error::source(&error).expect("preserve the native error as the source");
             assert_eq!(source.to_string(), "only one environment is allowed per process");
         },
     );
+}
+
+#[test]
+fn should_use_the_environment_adopted_before_first_use() {
+    isolated("should_use_the_environment_adopted_before_first_use", || {
+        let external = ort::init().build().expect("build the host environment");
+        let native = external.ptr();
+        assert!(adopt_ort_environment(&external));
+        assert!(!adopt_ort_environment(&external), "a second adoption must be refused");
+        drop(external);
+
+        let environment = ort_environment().expect("return the adopted environment");
+        assert_eq!(environment.ptr(), native);
+        let _builder = ort::session::Session::builder(environment).expect("create native session options");
+        assert_usable_runtime();
+    });
+}
+
+#[test]
+fn should_recover_by_adopting_the_external_environment_after_a_failed_request() {
+    isolated(
+        "should_recover_by_adopting_the_external_environment_after_a_failed_request",
+        || {
+            let external = ort::init().build().expect("build the host environment");
+            let _error = ort_environment().expect_err("a second environment cannot be built");
+            assert!(adopt_ort_environment(&external));
+
+            let environment = ort_environment().expect("return the adopted environment");
+            assert_eq!(environment.ptr(), external.ptr());
+            assert_usable_runtime();
+        },
+    );
+}
+
+/// ONNX Runtime rejects the unknown CoreML option, so a session that takes over the environment's
+/// providers stops there instead of at the unreadable model bytes.
+#[cfg(all(feature = "ort-coreml", target_os = "macos"))]
+#[test]
+fn should_ignore_the_execution_providers_of_an_adopted_environment() {
+    use ort::ep::ArbitrarilyConfigurableExecutionProvider;
+    use sceptre::{Language, ModelArtifact, ModelProvider, OcrConfig, Reader};
+
+    struct UnreadableModels;
+
+    impl ModelProvider for UnreadableModels {
+        fn detector(&self) -> sceptre::Result<ModelArtifact> {
+            Ok(ModelArtifact::Bytes(Arc::from(&b"not a model"[..])))
+        }
+
+        fn recognizer(&self, _language: Language) -> sceptre::Result<ModelArtifact> {
+            self.detector()
+        }
+    }
+
+    isolated(
+        "should_ignore_the_execution_providers_of_an_adopted_environment",
+        || {
+            let provider = ort::ep::CoreML::default()
+                .with_arbitrary_config("NotAnOption", "1")
+                .build()
+                .error_on_failure();
+            let external = ort::init()
+                .with_execution_providers([provider])
+                .build()
+                .expect("build the host environment");
+            assert!(adopt_ort_environment(&external));
+
+            let mut config = OcrConfig::default();
+            config.model.backend = Backend::Ort;
+            config.model.accelerator = Accelerator::Cpu;
+            let Err(error) = Reader::builder()
+                .config(config)
+                .model_provider(Arc::new(UnreadableModels))
+                .build_warmed()
+            else {
+                panic!("unreadable model bytes must not load");
+            };
+
+            let source = std::error::Error::source(&error)
+                .expect("preserve the native error")
+                .to_string();
+            assert!(
+                source.contains("rotobuf"),
+                "the model bytes must be the failure: {source}"
+            );
+        },
+    );
+}
+
+#[test]
+fn should_refuse_adoption_once_an_environment_is_retained() {
+    isolated("should_refuse_adoption_once_an_environment_is_retained", || {
+        let environment = ort_environment().expect("initialize the shared environment");
+        assert!(!adopt_ort_environment(environment));
+        assert!(std::ptr::eq(
+            environment,
+            ort_environment().expect("reuse the environment")
+        ));
+        assert_usable_runtime();
+    });
 }
 
 #[cfg(all(

@@ -48,6 +48,8 @@ pub use engine::seams::{ModelArtifact, ModelProvider, ProgressSink, VerifiedMode
 pub use engine::{FallbackEngine, OcrEngine, ReadOptions, Reader, ReaderBuilder};
 pub use error::{OcrError, Result};
 #[cfg(feature = "ort")]
+pub use inference::adopt_ort_environment;
+#[cfg(feature = "ort")]
 pub use inference::ort_environment;
 #[cfg(all(feature = "ort", not(all(target_family = "wasm", target_os = "unknown"))))]
 pub use inference::preload_ort_runtime;
