@@ -445,7 +445,8 @@ jobs:
           - device: metal
             os: macos-26
           - device: cuda
-            os: ubuntu-latest
+            # The CUDA version setup below installs is not packaged for Ubuntu 26.04. ~keep
+            os: ubuntu-24.04
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
