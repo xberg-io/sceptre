@@ -15,6 +15,10 @@ every run after that reads the cache with no network.
 Embedding hosts can instead supply registry-described ONNX bytes through `VerifiedModelProvider`;
 `build_warmed` verifies and initializes the detector and selected recognizer once.
 
+A host that already owns an ONNX Runtime environment, for example one with a global thread pool, passes it to
+`adopt_ort_environment` before the first model load; every ONNX Runtime session then runs on that environment and its
+pool.
+
 ## Usage
 
 ```rust

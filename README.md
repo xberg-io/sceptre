@@ -134,6 +134,20 @@ for line in reader.readtext("receipt.png".as_ref(), &ReadOptions::default())?.li
 The library ships `default = []`, so enable a backend and model download:
 `sceptre = { version = "0.8", features = ["ort-bundled", "download"] }` (see [Feature flags](#feature-flags)).
 
+ONNX Runtime allows one environment per process. A host that also uses `ort` itself can build the environment, for
+example with a global thread pool, and hand it to sceptre before the first model load:
+
+```rust,ignore
+let pool = ort::environment::GlobalThreadPoolOptions::default().with_intra_threads(4)?;
+let environment = ort::init().with_global_thread_pool(pool).build()?;
+assert!(sceptre::adopt_ort_environment(&environment));
+```
+
+Every ONNX Runtime session sceptre builds then runs on that pool, and `ConcurrencyConfig` no longer sizes ONNX
+Runtime's threads. The call returns `false` when sceptre already holds an environment. Without the call, sceptre builds
+its own environment with no global pool. On `ort-dynamic` builds, load the library with `sceptre::preload_ort_runtime`
+before `ort::init()`.
+
 WASM and mobile hosts can avoid filesystem and network assumptions by calling `model_descriptors`,
 fetching the selected artifacts, constructing a `VerifiedModelProvider`, and passing it to
 `Reader::builder().model_provider(...).build_warmed()`.
