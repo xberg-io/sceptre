@@ -327,3 +327,122 @@ mod dynamic {
         );
     }
 }
+
+/// Counts the threads of the process, which only Linux exposes without `unsafe` code.
+#[cfg(target_os = "linux")]
+mod session_threads {
+    use std::sync::Arc;
+
+    use ort::environment::GlobalThreadPoolOptions;
+    use sceptre::{
+        Accelerator, Backend, ConcurrencyConfig, Language, ModelArtifact, ModelProvider, OcrConfig, Reader,
+        adopt_ort_environment, ort_environment,
+    };
+
+    use super::isolated;
+
+    const SESSION_THREAD_BUDGET: usize = 4;
+    /// The detector and the recognizer.
+    const SESSIONS: usize = 2;
+
+    fn field(number: u8, payload: &[u8]) -> Vec<u8> {
+        let length = u8::try_from(payload.len()).expect("a one-byte protobuf length");
+        let mut encoded = vec![(number << 3) | 2, length];
+        encoded.extend_from_slice(payload);
+        encoded
+    }
+
+    fn varint_field(number: u8, value: u8) -> Vec<u8> {
+        vec![number << 3, value]
+    }
+
+    fn value_info(name: &str) -> Vec<u8> {
+        let dimension = field(1, &varint_field(1, 1));
+        let tensor = [varint_field(1, 1), field(2, &dimension)].concat();
+        let value_type = field(1, &tensor);
+        [field(1, name.as_bytes()), field(2, &value_type)].concat()
+    }
+
+    /// A one-node `Identity` ONNX model, so that sessions load without model assets.
+    fn identity_model() -> ModelArtifact {
+        let node = [field(1, b"x"), field(2, b"y"), field(4, b"Identity")].concat();
+        let graph = [
+            field(1, &node),
+            field(2, b"g"),
+            field(11, &value_info("x")),
+            field(12, &value_info("y")),
+        ]
+        .concat();
+        let model = [varint_field(1, 8), field(7, &graph), field(8, &varint_field(2, 13))].concat();
+        ModelArtifact::Bytes(Arc::from(model))
+    }
+
+    struct IdentityModels;
+
+    impl ModelProvider for IdentityModels {
+        fn detector(&self) -> sceptre::Result<ModelArtifact> {
+            Ok(identity_model())
+        }
+
+        fn recognizer(&self, _language: Language) -> sceptre::Result<ModelArtifact> {
+            Ok(identity_model())
+        }
+    }
+
+    fn process_threads() -> usize {
+        std::fs::read_dir("/proc/self/task")
+            .expect("list the process threads")
+            .count()
+    }
+
+    /// Threads that loading the sessions of one reader adds to the process.
+    fn threads_added_by_loading_sessions() -> usize {
+        let mut config = OcrConfig::default();
+        config.model.backend = Backend::Ort;
+        config.model.accelerator = Accelerator::Cpu;
+        config.concurrency = ConcurrencyConfig {
+            max_threads: Some(SESSION_THREAD_BUDGET),
+        };
+        // Building first starts the reader's own worker threads outside the measurement. ~keep
+        let reader = Reader::builder()
+            .config(config)
+            .model_provider(Arc::new(IdentityModels))
+            .build()
+            .expect("build the reader");
+        let before = process_threads();
+        reader.warm_up().expect("load both sessions");
+        process_threads() - before
+    }
+
+    #[test]
+    fn should_start_session_threads_without_a_global_thread_pool() {
+        isolated(
+            "session_threads::should_start_session_threads_without_a_global_thread_pool",
+            || {
+                let _environment = ort_environment().expect("initialize the shared environment");
+                assert_eq!(
+                    threads_added_by_loading_sessions(),
+                    SESSIONS * (SESSION_THREAD_BUDGET - 1)
+                );
+            },
+        );
+    }
+
+    #[test]
+    fn should_run_sessions_on_the_global_thread_pool_of_an_adopted_environment() {
+        isolated(
+            "session_threads::should_run_sessions_on_the_global_thread_pool_of_an_adopted_environment",
+            || {
+                let pool = GlobalThreadPoolOptions::default()
+                    .with_intra_threads(2)
+                    .expect("size the global pool");
+                let external = ort::init()
+                    .with_global_thread_pool(pool)
+                    .build()
+                    .expect("build the host environment");
+                assert!(adopt_ort_environment(&external));
+                assert_eq!(threads_added_by_loading_sessions(), 0);
+            },
+        );
+    }
+}

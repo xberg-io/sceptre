@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `adopt_ort_environment` hands Sceptre an ONNX Runtime environment that the host application already built. ONNX
-  Runtime allows one environment per process, so a host with its own global thread pool can now share it.
+  Runtime allows one environment per process, so a host with its own global thread pool can now share it. Sceptre's
+  sessions then run on that pool and start no threads of their own.
 
 ## [0.11.0] - 2026-12-16
 
