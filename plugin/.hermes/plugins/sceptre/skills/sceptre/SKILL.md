@@ -6,7 +6,7 @@ name: sceptre
 <!--
 AI-RULEZ :: GENERATED FILE — DO NOT EDIT
 Content-Hash: blake3:3d1435dd001115a28f5b93f14fc0478dc8134b9c67e9361a4ef3adf7b7f22bad
-Source-Hash: blake3:e19fdb258efa97f5faafba48bb2d34bfd9ff2335c4b2b7f0a28be324c360a621
+Source-Hash: blake3:614dcf46799530fd065c97a1b5b0ff7ed6058da038423fa35839ebef54d16ae1
 Schema-Version: v1
 -->
 

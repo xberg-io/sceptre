@@ -2,17 +2,17 @@
   "source": "plugin/skills",
   "skill_count": 6,
   "files": {
-    "sceptre/SKILL.md": "54b2329c65667f8477a1649f925614789a886d37c36cb5ca6bc1ca665667aed0",
-    "sceptre/index.md": "ec486f811aa7812b681ba519e0a6abcfbca484afd5ae925e25c839c71636564b",
-    "sceptre-integrating-rust/SKILL.md": "68b87fb939172b528b322cb9cf1f2817f07a07577707888e36c646b38ab835a3",
-    "sceptre-integrating-rust/index.md": "caa6bece5c60eaab233b389573edaf7d07e03cf7e40f0a0655a85a26b1ac3f47",
-    "sceptre-managing-models/SKILL.md": "20a8726563ef165282d94beecc163ca8a29aff1cb7cf77d1f22532e6cc1dc803",
-    "sceptre-managing-models/index.md": "b9b935f1d39ed67a429506c9757cf1a79ed26dcc1e6f96fdff39d9a6e8db7dc6",
-    "sceptre-ocr-images/SKILL.md": "837ed8cd9608d85dce14e0c4447f5c1d9a412f4167727886dcf47b2875f52ea2",
-    "sceptre-ocr-images/index.md": "d322abf874544f3b34563c4ee5b6e2e0cf0777568cbcfcc21471fa7ca6c4d8a5",
-    "sceptre-tuning-ocr/SKILL.md": "56d794b399e243c9b05697db8d3359d517f121d7b9d7bbeb9db8a35491ff6159",
-    "sceptre-tuning-ocr/index.md": "4174bdb41c6f76100e686d7581b5a687939978b5a625ced348b45440f87f9b5c",
-    "sceptre-using-the-mcp-server/SKILL.md": "9a6be9ac8bdee1b0bc8b1732245f856bd41060e9f0338b35ba572e6ba3da992e",
-    "sceptre-using-the-mcp-server/index.md": "351c7dcb82a91dd9b9551b1212fd544573bff8d0fb6a7e644f30586d6db07ee9"
+    "sceptre/SKILL.md": "e3d520ecb8e0cc0453c3ee319c7fdfd6c202a6e296229ab38c07ed2135e893e3",
+    "sceptre/index.md": "399ff98056751bcb67b1d82a9aa49bcfaa4af2477cc30f4f471b9ca174dd2b66",
+    "sceptre-integrating-rust/SKILL.md": "e82f4bcd162320d88fc1412c62ba0a775aee6f305f954692577fb03831d739a0",
+    "sceptre-integrating-rust/index.md": "93d9e182b1af7951a384c2a7f9dfd075b68156b02e6a4eb9d88a17470beb6997",
+    "sceptre-managing-models/SKILL.md": "ab5a3156e73a97bc33f41e170972d80224fe1797fabe00ee6b59932b7eb1b816",
+    "sceptre-managing-models/index.md": "4d66f32ed2bdf04bf821569d4dd4469e70d7617c5c0fdd9e013f9a655b4fab15",
+    "sceptre-ocr-images/SKILL.md": "937d22a0f9c782161c83217d54abe6d4a9e62c5d650951a76f86dbe5d1d198e4",
+    "sceptre-ocr-images/index.md": "84c01d0641e36fc2cab250fa2e39b58f34b9be1a93eec4f11f40faf54c573808",
+    "sceptre-tuning-ocr/SKILL.md": "0a02e851d2257df7016f1b591e4ed45c96a822cc17a7567888e21af3f03ec1d1",
+    "sceptre-tuning-ocr/index.md": "31b48527805e4474b17942b1ba24d2340a7328882aae70747f81bc3e7a37dcf6",
+    "sceptre-using-the-mcp-server/SKILL.md": "b6c6f9c52bee163fec0f14ce6e2a001a1c9fd7e9cea9bd858f6966f145787bcd",
+    "sceptre-using-the-mcp-server/index.md": "bf3a9ef52b29aa214a365fd2dfe1a635cc7ae72af996239bb50381174c00abc0"
   }
 }

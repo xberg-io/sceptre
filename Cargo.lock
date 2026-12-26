@@ -3704,7 +3704,7 @@ dependencies = [
 
 [[package]]
 name = "sceptre"
-version = "0.11.0"
+version = "0.11.1"
 dependencies = [
  "candle-core",
  "candle-nn",
@@ -3732,7 +3732,7 @@ dependencies = [
 
 [[package]]
 name = "sceptre-cli"
-version = "0.11.0"
+version = "0.11.1"
 dependencies = [
  "anstream",
  "anstyle",
@@ -3749,7 +3749,7 @@ dependencies = [
 
 [[package]]
 name = "sceptre-tools"
-version = "0.11.0"
+version = "0.11.1"
 dependencies = [
  "anyhow",
  "clap",
